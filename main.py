@@ -1,6 +1,7 @@
 import requests, re
 import pandas as pd
 from bs4 import BeautifulSoup
+from openpyxl.workbook import Workbook
 
 def scrape_books():
     list_books_title = []
@@ -21,6 +22,10 @@ def scrape_books():
     else:
         print('page is not found')
 
+def make_df(list_title, list_price):
+    df = pd.DataFrame({'Name': list_title, 'Price': list_price})
+    print(df) 
+    df.to_excel('books.xlsx')       
+
 list_title, list_price = scrape_books()
-print(list_title)
-print(list_price)
+make_df(list_title, list_price)
