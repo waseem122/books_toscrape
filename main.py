@@ -2,6 +2,7 @@ import requests, re
 import pandas as pd
 from bs4 import BeautifulSoup
 from openpyxl.workbook import Workbook
+import db
 
 def scrape_books():
     list_books_title = []
@@ -27,5 +28,8 @@ def make_df(list_title, list_price):
     print(df) 
     df.to_excel('books.xlsx')       
 
-list_title, list_price = scrape_books()
-make_df(list_title, list_price)
+if __name__ == '__main__':
+
+    list_title, list_price = scrape_books()
+    make_df(list_title, list_price)
+    # db.db_data()
